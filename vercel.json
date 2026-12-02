@@ -1,0 +1,1 @@
+{"redirects":[{"destination":"/","permanent":true,"source":"/quote"},{"destination":"/","permanent":true,"source":"/quote/:path*"}]}
