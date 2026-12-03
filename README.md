@@ -32,7 +32,6 @@ make a host treat the app as a Node service and stop serving the pages.
 - `/medical.html` — AI front desk for medical practices
 - `/launch-kit.html` — Launch Kit for new businesses
 - `/hvac.html` — Meta ads for owner-run HVAC shops (Phoenix/Arizona) + free ad audit form
-- `/teacher.html` — Launch Kit for teachers & tutors
 - `/real-estate.html` — AI front desk + Launch Kit for real estate agents
 - `/privacy-policy.html` and `/sms-terms.html` — kept at these URLs for SMS / 10DLC
 - `BingSiteAuth.xml`, `6f1e034af71e396e709fa7e5d36a2b92.html` — verification files, left unchanged
@@ -49,7 +48,7 @@ form now lives on `/hvac.html`.
 - `api/dental-subscribe.js` — AI front desk setup-call form (dental + medical
   pages). Saves to the Brevo "Dental" list (`BREVO_DENTAL_LIST_ID`, list 10).
 - `api/launch-kit-subscribe.js` — Launch Kit setup-call form (launch-kit,
-  teacher, real-estate pages). Saves to a Brevo "Launch Kit" list
+  real-estate pages). Saves to a Brevo "Launch Kit" list
   (`BREVO_LAUNCH_KIT_LIST_ID`). **Create that list in Brevo and set the env
   var in Vercel, or the endpoint fails closed and the form falls back to an
   email draft to Dave.**

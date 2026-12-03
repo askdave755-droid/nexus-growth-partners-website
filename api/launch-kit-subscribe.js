@@ -13,7 +13,7 @@
 // checked the SMS consent box. This function does not call InsureFlow and
 // does not place a phone call.
 
-var NICHES = ["launch-kit", "teacher", "real-estate"];
+var NICHES = ["launch-kit", "real-estate"];
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");

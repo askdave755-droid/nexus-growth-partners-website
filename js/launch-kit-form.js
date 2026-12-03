@@ -1,8 +1,8 @@
-// Launch Kit setup-call form for launch-kit.html, teacher.html, real-estate.html.
+// Launch Kit setup-call form for launch-kit.html and real-estate.html.
 // Mirrors js/dental-form.js (the AI front desk form): same phone validation,
 // same thank-you pattern, same mailto fallback to Dave when the API cannot
 // save the request. The niche comes from the form's hidden "niche" field
-// (launch-kit, teacher, or real-estate) and is recorded with the request.
+// (launch-kit or real-estate) and is recorded with the request.
 (function () {
   var ENDPOINT = "/api/launch-kit-subscribe";
   var MAILTO = "dave@nexusgpartners.net";
