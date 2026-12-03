@@ -8,8 +8,9 @@
 // BREVO_AFFILIATE_LIST_ID has no default and must be set in Vercel. If it is
 // missing, the endpoint fails closed with "Server not configured" so an
 // affiliate opt-in can never land in the dental or HVAC lists by accident.
-// The page redirects the visitor to the offer whether this save succeeds or
-// fails, so a missing list never strands anyone.
+// The page shows a two-path choice (starter / scale) whether this save
+// succeeds or fails, so a missing list never strands anyone. A path-only
+// POST records the visitor's pick (FUNNEL_PATH) on the existing contact.
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -35,9 +36,28 @@ export default async function handler(req, res) {
 
     var firstName = clean(body.firstName, 80);
     var email = clean(body.email, 120);
+    var path = clean(body.path, 20).toLowerCase();
+    if (path !== "starter" && path !== "scale") path = "";
 
-    if (!firstName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({ error: "A first name and a valid email are required." });
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: "A valid email is required." });
+    }
+
+    // Path-only update (no name): the visitor picked starter/scale on the
+    // interstitial after opting in. Record FUNNEL_PATH on the existing
+    // contact only — never create a contact from this. If the contact does
+    // not exist yet, ignore it silently and return success. The client
+    // fires this fire-and-forget, so an update failure is logged but still
+    // returns success rather than erroring.
+    if (!firstName) {
+      if (!path) {
+        return res.status(400).json({ error: "A first name and a valid email are required." });
+      }
+      var exists = await contactExists(apiKey, email);
+      if (!exists) return res.status(200).json({ success: true });
+      var updated = await saveContact(apiKey, listId, email, { FUNNEL_PATH: path });
+      if (!updated.ok) console.error("Brevo path update error:", updated.error);
+      return res.status(200).json({ success: true });
     }
 
     var stamp = new Date().toISOString();
@@ -48,6 +68,7 @@ export default async function handler(req, res) {
       OPT_IN_SOURCE: source,
       OPT_IN_DATE: stamp
     };
+    if (path) rich.FUNNEL_PATH = path;
 
     var saved = await saveContact(apiKey, listId, email, rich);
     if (!saved.ok) {
@@ -73,6 +94,17 @@ export default async function handler(req, res) {
 
 function clean(value, max) {
   return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+async function contactExists(apiKey, email) {
+  try {
+    var response = await fetch("https://api.brevo.com/v3/contacts/" + encodeURIComponent(email), {
+      headers: { accept: "application/json", "api-key": apiKey }
+    });
+    return response.status === 200;
+  } catch (err) {
+    return false;
+  }
 }
 
 async function saveContact(apiKey, listId, email, attributes) {

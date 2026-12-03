@@ -197,6 +197,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-card li { padding: 8px 0 8px 22px; position: relative; border-top: 1px solid rgba(246, 241, 232, 0.1); font-size: 15px; }
 .hero-card li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: #e39a7e; }
 
+.path-choice h2 { font-size: 26px; margin-bottom: 6px; }
+.path-options { display: grid; gap: 12px; margin-top: 18px; }
+.path-option {
+  display: block;
+  text-decoration: none;
+  color: var(--on-dark);
+  background: rgba(255, 252, 247, 0.06);
+  border: 1px solid rgba(246, 241, 232, 0.22);
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.path-option:hover { border-color: rgba(246, 241, 232, 0.55); background: rgba(255, 252, 247, 0.1); transform: translateY(-1px); color: white; }
+.path-option strong { display: block; font-family: var(--serif); font-weight: 650; font-size: 20px; letter-spacing: -0.02em; }
+.path-option span { display: block; margin-top: 4px; color: var(--on-dark-dim); font-size: 15px; }
+.path-choice .fine { color: var(--on-dark-dim); }
+
 .split, .cards, .steps, .season-grid, .footer-grid { display: grid; gap: 18px; }
 .panel {
   background: var(--card);
